@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NextGen E-Course</title>
+    <!-- Modern Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- Auth Screen -->
+      <div id="auth-screen" class="screen active">
+        <div class="glass-card auth-card">
+          <h1>NextGen <span>E-Course</span></h1>
+          <p>The Future of Adaptive Learning.</p>
+          <form id="auth-form">
+            <div class="input-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" required placeholder="student@example.com" />
+            </div>
+            <div class="input-group">
+              <label for="password">Password</label>
+              <input type="password" id="password" required placeholder="••••••••" />
+            </div>
+            <div class="input-group checkbox-group" id="role-group" style="display: none;">
+              <input type="checkbox" id="is_instructor" />
+              <label for="is_instructor">I am an Instructor</label>
+            </div>
+            <button type="submit" class="primary-btn" id="auth-btn">Log In</button>
+            <p class="toggle-text">Don't have an account? <span id="toggle-auth">Sign Up</span></p>
+          </form>
+          <div id="auth-error" class="error-msg"></div>
+        </div>
+      </div>
+
+      <!-- Dashboard Screen -->
+      <div id="dashboard-screen" class="screen">
+        <nav class="glass-nav">
+          <h2>NextGen <span>E-Course</span></h2>
+          <div class="user-info">
+            <span id="user-display"></span>
+            <button id="logout-btn" class="secondary-btn">Logout</button>
+          </div>
+        </nav>
+
+        <main class="dashboard-content">
+          <header class="dashboard-header">
+            <h1 id="dashboard-title">My Dashboard</h1>
+            <p id="dashboard-subtitle">Track your progress and enrollments.</p>
+          </header>
+
+          <section id="instructor-panel" class="panel" style="display: none;">
+            <div class="glass-card">
+              <h3>Create New Course</h3>
+              <form id="create-course-form">
+                <div class="input-group">
+                  <input type="text" id="course-title" required placeholder="Course Title" />
+                </div>
+                <div class="input-group">
+                  <textarea id="course-desc" required placeholder="Course Description"></textarea>
+                </div>
+                <button type="submit" class="primary-btn">Create Course</button>
+              </form>
+            </div>
+          </section>
+
+          <section class="courses-section">
+            <div class="section-header">
+              <h2 id="courses-heading">My Courses</h2>
+            </div>
+            <div id="my-courses-list" class="courses-grid">
+              <!-- Dynamically populated -->
+            </div>
+          </section>
+
+          <section id="explore-section" class="courses-section" style="display: none;">
+            <div class="section-header">
+              <h2>Explore Courses</h2>
+            </div>
+            <div id="explore-courses-list" class="courses-grid">
+               <!-- Dynamically populated -->
+            </div>
+          </section>
+
+        </main>
+      </div>
+
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
